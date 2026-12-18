@@ -1,0 +1,10 @@
+Immich und Filen am 18.12.2026 um 09:40 CET
+
+Prüflauf 2 vollständig, keine Übertragung, keine Datenbankänderung. Die lokalen Originale wurden mit SHA-1 gegen Immich geprüft. Der BLAKE3-Abgleich verwendet die von Filen gemeldeten Hashes von 82.698 Dateien unter immich-archive/library. Keine Wiederherstellungsprobe. Diese Momentaufnahme ersetzt die vorläufige Schätzung aus den Migrationslisten.
+
+7.748 lokale Einträge mit 49.851.228.693 Bytes. Davon 3.136 Treffer mit gleicher Größe und gleichem Inhalt in der eigenen Bibliothek und aktiver externer Immich-ID, 156 ausschließlich in anderen Benutzerbereichen und 4.456 ohne Archivtreffer. Die letzten beiden Gruppen umfassen 29.189.816.514 Bytes. Keine Übernahme fremder Einträge. Keine Zusammenführung oder Löschung anhand von Hashes. 1.267 der eigenen Treffer sind an Live Photos beteiligt.
+6.616 freie bisherige Pfade, 1.115 inhaltsgleiche Pfadtreffer, 17 abweichende Größen. Von diesen 17 sind 14 im eigenen Archiv an anderer Stelle vorhanden. Für alle belegten Ziele wurden alternative, benutzergebundene Pfade anhand der Asset-ID geprüft. Die 7.748 Zielvorschläge sind nur für die Prüfung gedacht. Keine automatische Übernahme.
+Vor einer Migration die lokale und externe Zuordnung neu prüfen. Zuerst eine getrennte Sicherung außerhalb der eingelesenen Bibliotheken mit anschließender Inhaltsprüfung planen. Die lokale Kopie behalten, solange keine zweite unabhängige Kopie gesichert ist.
+
+Lessons Learned – Erhebungsbefehle
+rclone lsjson mit --hash-type blake3 und --files-only rekursiv für das Archiv verwenden. Lokal zusätzlich --hash-type sha1. Nur aggregierte Zahlen veröffentlichen. Die erste Dateiliste war wegen eines während der Aufnahme weggefallenen Upload-Pfads unvollständig. Fehlende Pfade oder geänderte Identitäten erfordern eine neue Erhebung. Spätere Neuzugänge separat zählen. Für lange Läufe tmux und privates Protokoll verwenden.
