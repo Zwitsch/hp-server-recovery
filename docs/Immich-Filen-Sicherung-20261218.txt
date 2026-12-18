@@ -1,0 +1,12 @@
+Immich – zusätzliche Sicherung vom 18.12.2026
+Stand 09:59 CET. Vorprüfung bestanden, Kopie gestartet. Endprüfung offen.
+Umfang 4.612 lokale Originale mit 29.189.816.514 Bytes. Enthalten sind 4.456 ohne Archivtreffer und 156 mit Treffern ausschließlich bei anderen Nutzern. Stichtag ist der zweite Prüflauf. Spätere Uploads sind nicht enthalten.
+Ziel filen:hp-prodesk/immich-safety/20261218-ea20105a53b8
+Unter originals liegen die relativen Pfade aus dem lokalen Upload-Verzeichnis. inventory.json enthält die Zuordnung zu Asset und Eigentümer sowie Größe, SHA-1 und BLAKE3. SHA256 des Inventars 55dd00a7743c858130e200b6246fe6ddcc5bc12b580bf94791343a7e3d606f19
+Dieses Verzeichnis liegt außerhalb der gescannten Bibliotheken. Kein automatischer Import. Die lokalen Originale und Datenbankeinträge bleiben bestehen. Die Sicherung ergänzt den L3-Datenbankexport und ist keine vollständige Mediathekskopie.
+
+Wiederherstellung
+Inventar in getrenntem Arbeitsverzeichnis prüfen, Originale an ein leeres Ziel kopieren. Pfade, Eigentümerzuordnung, Größe und BLAKE3 gegen das Inventar abgleichen. Datenbankstand und die separat referenzierten externen Originale prüfen. Keine Dateien in einen aktiven Importpfad zurückschreiben, bevor die Zuordnung getestet ist.
+
+Lessons Learned – Erhebungsbefehle
+rclone copy mit --files-from-raw, --checksum und --immutable in ein separates Ziel. Die Prozentanzeige bezieht sich bei laufender Erfassung mitunter nur auf die bisher eingeplanten Dateien. Für den Fortschritt übertragene Bytes durch den vorab bestimmten Gesamtumfang teilen. Nach Abschluss das Ziel mit rclone lsjson -R --files-only --hash-type blake3 prüfen. Keine privaten Dateilisten im Repository speichern.
