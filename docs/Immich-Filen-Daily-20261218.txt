@@ -1,5 +1,7 @@
 HP-Server – tägliche Sicherung lokaler Immich-Originale auf Filen
-Stand 18.12.2026. Installationspaket vorbereitet, Aktivierung und erster systemd-Lauf offen.
+Stand 18.12.2026. Installation 12:47:57 CET erfolgreich. Paketkopie /var/backups/hp-immich-safety-20261218T124757-PjVqxIsH
+Erster produktiver systemd-Lauf 12:48:00 bis 12:51:39 CET, Exit 0, IMMICH_SAFETY=PASS. 7.748 lokale Originale mit 49.851.228.693 Bytes geprüft, keine neuen Medien erforderlich. 4.612 Einträge unter immich-safety und 3.136 unter immich-archive. Das Manifest 6eb9cd9ac5cbf3d1483d1f52e4471b9db30cb2503b3bca89f5609ea243117e53.json wurde zusätzlich von Filen zurückgelesen. SHA256 stimmt, vier Eigentümer, keine Abweichung zur aktuellen Datenbank bei IDs, Eigentümern, Pfaden und SHA-1.
+Timer aktiviert, nächster Termin 19.12.2026 06:45 CET. OnFailure bestätigt. Kein echter Fehleralarm ausgelöst. Der erste Lauf musste keine neuen Medien hochladen. Der automatische Upload neuer Medien ist daher bisher nur simuliert.
 Datei HP_Immich_Filen_Daily_20261218.txt
 SHA256 e9506d21f7fa9900c3ccb684b0a2ac69e25fde2c7241b7270afa6361de3e7b0c
 
