@@ -1,5 +1,6 @@
 Immich – zusätzliche Sicherung vom 18.12.2026
-Stand 09:59 CET. Vorprüfung bestanden, Kopie gestartet. Endprüfung offen.
+Stand 12:37 CET. Upload 09:59:21 bis 12:00:27, Abschlussprüfung 12:00:30. Rückgabecode 0. Alle 4.612 Größen und BLAKE3-Prüfsummen stimmen, keine fehlenden oder zusätzlichen Dateien. Inventar bytegleich zurückgelesen. Je eine Originaldatei pro Eigentümer zurückgelesen und mit SHA-1 und Größe geprüft (4/4). Keine vollständige Wiederherstellungsprobe. 101,54 GiB frei.
+Beim anschließenden Datenbankvergleich waren die IDs und Inhaltsprüfsummen der 7.748 lokalen Einträge unverändert. 3.136 waren bereits in der jeweiligen externen Bibliothek inhaltsgleich vorhanden. Neue Uploads nach dem Abgleich erfordern eine weitere Sicherung. Die Zuordnung in Immich wurde nicht verändert.
 Umfang 4.612 lokale Originale mit 29.189.816.514 Bytes. Enthalten sind 4.456 ohne Archivtreffer und 156 mit Treffern ausschließlich bei anderen Nutzern. Stichtag ist der zweite Prüflauf. Spätere Uploads sind nicht enthalten.
 Ziel filen:hp-prodesk/immich-safety/20261218-ea20105a53b8
 Unter originals liegen die relativen Pfade aus dem lokalen Upload-Verzeichnis. inventory.json enthält die Zuordnung zu Asset und Eigentümer sowie Größe, SHA-1 und BLAKE3. SHA256 des Inventars 55dd00a7743c858130e200b6246fe6ddcc5bc12b580bf94791343a7e3d606f19
