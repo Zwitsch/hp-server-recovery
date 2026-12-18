@@ -5,7 +5,10 @@ Der L2-Timer ist nach Medienfehlern gestoppt und deaktiviert. L3 bleibt aktiv. V
 Installiert am 18.12.2026 um 09:10:47 CET. Sicherung geprüft, Analyzer-Vorprüfung und Watchdog-Simulation bestanden. Um 09:11:11 CET alle drei Startpfade in systemd bestätigt. L2 und HDD-Cleanup inaktiv und deaktiviert. L3, tägliche Kontrolle und Analyzer-Timer aktiv und aktiviert. Reguläre Läufe nach Umstellung noch ausstehend.
 Sicherung /var/backups/hp-l2-pause-20261218T091047-13WBTt
 
-Immich-Abgleich am 18.12.2026: Kein aktiver lokaler Eintrag hatte eine übereinstimmende Prüfsumme in den aktiven externen Immich-Einträgen. Der Vergleich umfasst keine weiteren Filen-Verzeichnisse.
+Immich-Prüfung 18.12.2026
+Lokale Prüfsummen (sha1) und externe Pfadprüfsummen (sha1-path) sind nicht vergleichbar. Die Migration hat die Prüfsummen umgestellt. Für den historischen Abgleich Spalte 6 aus final-targets.tsv über die heute aktiven externen IDs zuordnen. 81.306 externe IDs abgedeckt. Von 7.747 lokalen Einträgen haben 3.269 einen historischen Inhaltstreffer, 4.478 keinen nachgewiesenen Treffer. Keine aktuelle Inhaltsverifikation und keine Löschfreigabe.
+Die rekursive Filen-Auflistung ergab 6.615 freie und 1.132 bereits belegte Zielpfade nach bisherigen Regeln. Bei 17 unterscheiden sich die Größen. Keine Überschreibungen. Der Scan-Guard aktualisiert die externen Bibliotheken. Kein automatischer Original-Upload in den geprüften Abläufen festgestellt.
+Vor jeder Umstellung zuerst getrennte Kopie der lokalen Originale und Verifikation einplanen. Benutzerzuordnung, Asset-IDs, Alben und Metadaten erhalten.
 
 Installationsdatei
 HP_L2_Pause_20261218.txt
