@@ -1,0 +1,22 @@
+HP-Server – tägliche Sicherung lokaler Immich-Originale auf Filen
+Stand 18.12.2026. Installationspaket vorbereitet, Aktivierung und erster systemd-Lauf offen.
+Datei HP_Immich_Filen_Daily_20261218.txt
+SHA256 e9506d21f7fa9900c3ccb684b0a2ac69e25fde2c7241b7270afa6361de3e7b0c
+
+Betrieb
+hp-immich-safety.timer täglich 06:45 Europe/Berlin mit Persistent=true. hp-immich-safety.service läuft als daniel, liest Docker/PostgreSQL und den Upload-Pfad. Keine Datenbankänderungen, keine Löschung und keine automatische Umstellung auf externe Bibliotheken. hp-immich-safety-alert.service benutzt OnFailure und die bestehende Push-Funktion. Die Pushover-Konfiguration ist nur dem separaten Alarmdienst zugänglich. Ein deaktivierter Timer löst kein OnFailure aus.
+
+Jeder Lauf prüft die lokalen aktiven Originale über SHA-1 gegen Immich sowie über BLAKE3 und Größe gegen die jeweiligen Filen-Bestände. Der Eigentümer ist Teil des Vergleichs. Das bestehende Archiv und die erfolgreiche Zusatzsicherung vom 18.12.2026 sind Abhängigkeiten. Neue Objekte unter filen:hp-prodesk/immich-safety/daily-v1/objects/<Eigentümer-ID>/<BLAKE3>. Keine automatische Bereinigung. Der Lauf bricht bei unklarer Zuordnung, wechselndem Quellbestand oder weniger als bzw. genau 10 GiB Reserve nach geplanten neuen Originalen ab. Die Prüfung umfasst keine Sicherung der Datenbank oder der Sidecars. L3 bleibt erforderlich.
+
+Wiederherstellung
+Unter daily-v1/manifests entspricht der JSON-Dateiname dem SHA256 des Inhalts. Unveränderte Bestände nutzen dasselbe Manifest. Den letzten erfolgreichen Namen aus dem Journal sichern. Für jede Asset-ID enthält die Liste in Reihenfolge die Eigentümer-ID, den lokalen relativen Pfad, Bytezahl, BLAKE3, SHA-1 und den Zielpfad relativ zu filen:hp-prodesk/. Vor dem Rückspielen alle Pfade auf Traversal prüfen und in ein leeres Ziel kopieren. Inhalte und DB-Zuordnung prüfen. Ein Manifest kann Dateien in drei verschiedenen Ordnern referenzieren. Kein isoliertes Löschen alter Ordner.
+Die private owners.json im Paket und unter /usr/local/lib/hp-immich-safety enthält die vier Eigentümerzuordnungen. Bei Verlust aus run2/review-only.json je owner das Array [bucket,name,lib] bilden und mit json.dump(...,sort_keys=True) ohne Zeilenumbruch speichern. Gegen die vier aktiven Bibliotheken abgleichen. Keine Einzeldaten ins Repository übernehmen.
+Bei Installation wird eine eigene Kopie unter /var/backups/hp-immich-safety-<Zeit>-<Suffix> mit SHA256SUMS und rollback.sh erzeugt. Rücknahme nur nach Ende des laufenden Jobs. Cloud-Daten bleiben erhalten.
+
+Lessons Learned – Erhebungsbefehle
+systemctl show hp-immich-safety.timer -p ActiveState -p UnitFileState -p NextElapseUSecRealtime
+systemctl show hp-immich-safety.service -p Result -p ExecMainStatus -p ExecMainExitTimestamp
+journalctl -u hp-immich-safety.service -n 25 -o cat --no-pager | grep -E 'LOCAL_COUNT=|NEW_OBJECTS=|VERIFIED=|IMMICH_SAFETY='
+Bei aktivem Dienst erst den Abschluss abwarten. Die Prüfsummen in der externen Immich-Datenbank sind Pfadhashes. Dateiinhalte über rclone lsjson mit BLAKE3 vergleichen. Keine vollständigen Pfade oder Environment-Werte ausgeben.
+
+Test 18.12.2026 12:42:54–12:46:25 CET. 7.748 lokale Dateien, 0 neue Objekte, DRY_RUN=PASS, RC=0. systemd-analyze verify RC=0. Fehler- und Alarmwege simuliert. Keine Live-Testmeldung.
