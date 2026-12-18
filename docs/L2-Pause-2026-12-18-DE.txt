@@ -2,11 +2,16 @@ Stand 18.12.2026 – L2 pausiert
 
 Der L2-Timer ist nach Medienfehlern gestoppt und deaktiviert. L3 bleibt aktiv. Vor einer Wiederherstellung das Alter und die Lesbarkeit der Quellen prüfen. Der L3-Datenbankexport von Immich enthält keine Originalmedien. Externe Filen-Bibliotheken und lokale Uploads getrennt prüfen.
 
-Vorbereitete Anpassung, Installation noch offen
+Installiert am 18.12.2026 um 09:10:47 CET. Sicherung geprüft, Analyzer-Vorprüfung und Watchdog-Simulation bestanden. Um 09:11:11 CET alle drei Startpfade in systemd bestätigt. L2 und HDD-Cleanup inaktiv und deaktiviert. L3, tägliche Kontrolle und Analyzer-Timer aktiv und aktiviert. Reguläre Läufe nach Umstellung noch ausstehend.
+Sicherung /var/backups/hp-l2-pause-20261218T091047-13WBTt
+
+Immich-Abgleich am 18.12.2026: Kein aktiver lokaler Eintrag hatte eine übereinstimmende Prüfsumme in den aktiven externen Immich-Einträgen. Der Vergleich umfasst keine weiteren Filen-Verzeichnisse.
+
+Installationsdatei
 HP_L2_Pause_20261218.txt
 SHA256 8e512325c717dc4213b7392ed4db1d675c1fd7904c29554529152d0e648ca72f
 
-Die Installation verwendet separate Dateien in /usr/local/lib/hp-l2-paused und 99-l2-paused.conf für hp-server-analyzer-biweekly, hp-server-analyzer-manual und hp-backup-health. Der HDD-Cleanup-Timer wird deaktiviert. Automatische Berichte behalten Archiv und Prüfsummen, markieren l2_paused und verwenden getrennte Befunde. Die tägliche Kontrolle überspringt nur geladenes, inaktives und deaktiviertes L2. Direkte Fehleralarme, L3 und Filen bleiben erhalten.
+Die Installation verwendet separate Dateien in /usr/local/lib/hp-l2-paused und 99-l2-paused.conf für hp-server-analyzer-biweekly, hp-server-analyzer-manual und hp-backup-health. Der HDD-Cleanup-Timer ist deaktiviert. Automatische Berichte behalten Archiv und Prüfsummen, markieren l2_paused und verwenden getrennte Befunde. Die tägliche Kontrolle überspringt nur geladenes, inaktives und deaktiviertes L2. Direkte Fehleralarme, L3 und Filen bleiben erhalten.
 
 Vor Wiederaufnahme zuerst das neue Laufwerk, UUIDs, Mount, Sentinel und Backup-Vertrag prüfen. Bei inaktiven Diensten das restore.sh aus dem bei der Installation protokollierten Backup-Verzeichnis prüfen und als root ausführen. Es reaktiviert den HDD-Cleanup-Timer. L2 separat testen und erst danach seinen Timer aktivieren.
 
