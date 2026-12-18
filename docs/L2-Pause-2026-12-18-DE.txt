@@ -1,0 +1,14 @@
+Stand 18.12.2026 – L2 pausiert
+
+Der L2-Timer ist nach Medienfehlern gestoppt und deaktiviert. L3 bleibt aktiv. Vor einer Wiederherstellung das Alter und die Lesbarkeit der Quellen prüfen. Der L3-Datenbankexport von Immich enthält keine Originalmedien. Externe Filen-Bibliotheken und lokale Uploads getrennt prüfen.
+
+Vorbereitete Anpassung, Installation noch offen
+HP_L2_Pause_20261218.txt
+SHA256 8e512325c717dc4213b7392ed4db1d675c1fd7904c29554529152d0e648ca72f
+
+Die Installation verwendet separate Dateien in /usr/local/lib/hp-l2-paused und 99-l2-paused.conf für hp-server-analyzer-biweekly, hp-server-analyzer-manual und hp-backup-health. Der HDD-Cleanup-Timer wird deaktiviert. Automatische Berichte behalten Archiv und Prüfsummen, markieren l2_paused und verwenden getrennte Befunde. Die tägliche Kontrolle überspringt nur geladenes, inaktives und deaktiviertes L2. Direkte Fehleralarme, L3 und Filen bleiben erhalten.
+
+Vor Wiederaufnahme zuerst das neue Laufwerk, UUIDs, Mount, Sentinel und Backup-Vertrag prüfen. Bei inaktiven Diensten das restore.sh aus dem bei der Installation protokollierten Backup-Verzeichnis prüfen und als root ausführen. Es reaktiviert den HDD-Cleanup-Timer. L2 separat testen und erst danach seinen Timer aktivieren.
+
+Lessons Learned – Erhebungsbefehle
+systemctl show mit Id, ActiveState, UnitFileState, ExecStart und DropInPaths verwenden. Den tatsächlich geladenen Wrapper prüfen. Keine Environment-Werte ausgeben. Bei rsync 23 gezielt das Backup-Log und Kernel-Journal für das Laufzeitfenster prüfen. SMART-Meldungen aus journalctl -t smartd nach Laufwerk und Zeitpunkt filtern.
