@@ -35,7 +35,9 @@ An automation account with unrestricted Docker socket access, arbitrary privileg
 | Automation trigger, queue, fresh result, restart reconciliation | Mock adapter tests passed |
 | Root service installation and no-candidate plan check | Installed/read-only validation passed |
 | Cutover and live current-image/configuration preflight | Read-only checks passed for the configured stacks |
-| Removal of legacy privileges and inherited process groups | Separate deployment gate; not yet certified |
-| A real subsequent eligible update through the new worker | Pending; do not manufacture a downgrade or alter approval records merely to produce a success |
+| Removal of legacy privileges and inherited process groups | Live checks passed: unrestricted privileged commands denied, direct socket access denied, no automation processes retain the Docker-access group |
+| A real subsequent eligible update through the new worker | Live end-to-end trigger and minor update passed; exact target image running and persistent worker result VERIFIED, no rollback required |
+
+The automation service restarted successfully with its expected active adapters and a functioning CLI. A CLI wrapper required an exact interpreter-path rule restricted to the automation account itself, not root. The release checker also completed after the privilege cutover. The proof covers one real minor update, not every future application update or certified major migration. Existing narrowly retained permissions and network capabilities remain separate audit subjects.
 
 The actual deployment is kept in the private recovery workspace. These checks complement the repository's existing fail-closed recovery contracts; they are not a full restore or reboot certification.
