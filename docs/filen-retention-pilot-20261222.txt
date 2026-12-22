@@ -1,0 +1,19 @@
+Filen retention pilot | 2026-12-22
+Status: user systemd timer active, inventory only. No deletion enabled.
+The pilot records the active snapshot ID and its direct parent before rotation.
+Only a previously observed ID with matching original parent can qualify.
+Start the seven-day clock at first observation in trash. Discard ambiguous
+or missing matches. Require recent successful ordered backup services.
+Never clear the whole trash. No file or monthly archive is a candidate.
+Simulated age boundary, foreign parent, failed chain and removal passed.
+First live run recorded the current ID with no trashed folders.
+Before enabling destruction, verify a real rotation preserves both IDs,
+review restore races and require a matching recent successful snapshot.
+After restore start with empty observations and repeat the pilot.
+Keep account configuration, identifiers and inventory off GitHub.
+
+Lessons Learned – Erhebungsbefehle
+Use rclone lsjson with --dirs-only and --max-depth 1 for direct children.
+A base-folder override returned live root content for the special trash ID.
+Use the authenticated directory content API for trash, output counts only.
+Mobile trash view can show an empty state while loading.
