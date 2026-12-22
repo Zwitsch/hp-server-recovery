@@ -1,4 +1,7 @@
-Backup watchdog 1.1.0 | 2026-12-22 | Prepared, installation pending
+Backup watchdog 1.1.0 | 2026-12-22 | Installed, live run pending
+
+Offline tests passed. All three ExecStopPost hooks loaded and the
+OnSuccess chain was verified. Scheduled run and reboot verification pending.
 
 Systemd can return empty execution timestamps after reboot. Each of the
 three oneshot services records its own result via ExecStopPost. Store the
