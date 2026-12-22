@@ -1,0 +1,20 @@
+Backup watchdog 1.1.0 | 2026-12-22 | Prepared, installation pending
+
+Systemd can return empty execution timestamps after reboot. Each of the
+three oneshot services records its own result via ExecStopPost. Store the
+unit, success flag and UTC epoch in a root-only directory. Use atomic rename
+and fsync. Keep the existing OnSuccess chain, failure alerts, cloud quota
+checks, archive marker checks and paused secondary backup policy.
+
+Install only against the verified previous version. Retain the timestamped
+backup and restore script. No historical timestamps are seeded. Wait for
+the first scheduled run and verify three successful records before testing
+a subsequent reboot. Check that failed or expired results still alert.
+The recording hook is non-blocking to avoid interrupting the backup chain.
+
+Lessons learned – Erhebungsbefehle
+Use systemctl show with selected properties. A missing exit timestamp or
+empty journal alone does not establish a failed transfer. Compare a single
+snapshot with rclone check --size-only under an account with full local
+read access. Inspect the exit status before accepting any matching count.
+A size comparison does not verify content hashes. Filter output to counts.
