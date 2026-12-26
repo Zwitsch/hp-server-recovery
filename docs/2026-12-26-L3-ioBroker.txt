@@ -1,4 +1,4 @@
-Stand 26.12.2026 – vorbereitet, Aktivierung noch offen
+Stand 26.12.2026 – installiert um 10:03 Uhr MEZ, Syntax und Prüfsumme bestätigt
 Für neue L3-Zeitstände entfällt die zusätzliche ioBroker-Kopie samt Manifest und Pflichtprüfung, weil Backitup die Standardsicherung erstellt und L2 die Archive spiegelt.
 Bei der Wiederherstellung Backitup oder L2 verwenden. Bei älteren L3-Ständen kann weiterhin ein ioBroker-Archiv enthalten sein. Keine manuelle Löschung alter Stände.
-Vor Aktivierung die bisherige Skriptversion sichern. Nach Aktivierung den nächsten L3-Lauf und das Fehlen des ioBroker-Unterordners im neuen Zeitstand prüfen.
+Die Vorgängerversion wurde gesichert. Der erste reguläre Lauf mit der neuen Version steht noch aus. Erfolg und Ausschluss von ioBroker im neuen Zeitstand prüfen.
