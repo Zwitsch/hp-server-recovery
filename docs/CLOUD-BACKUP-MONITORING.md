@@ -22,3 +22,9 @@ Local backup success does not imply successful off-site replication. A cloud bac
 Use `systemctl show` with explicitly selected properties instead of dumping full units or environments. Query quota with `rclone about <remote>: --json` and logical directory sizes with `rclone size <remote>:<path> --json`. Provider quota can differ from visible file sizes; the difference is not proof of trash or file versions. Keep log excerpts bounded and redact identifiers, URLs and credentials. Do not publish production paths, account identifiers, quotas, live failure states or notification secrets.
 
 This document describes monitoring design and acceptance criteria, not a production deployment package or a certification of a specific backup.
+
+## Verified snapshot rotation
+
+Replacing a timestamped tree with a mirror sync can fill provider trash with entire prior snapshots. To limit that growth, copy the new snapshot under a shared lock and compare the complete file inventories by relative path, byte count and BLAKE3. Require agreement between both clients on directory identity. Stop on unexpected entries, missing hashes, changed identities or more than one previous snapshot.
+
+Only the strictly older snapshot is eligible for permanent removal. Recheck both identities immediately before removal and verify the resulting listing. The final operation is path-based, so exclude concurrent external writers. Never empty account-wide trash. A read-only audit verifies current data but cannot certify permanent removal. On the first scheduled rotation, confirm the new snapshot, removal of the prior directory, downstream archive success and quota behavior.
